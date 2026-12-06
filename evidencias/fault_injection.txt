@@ -1,7 +1,6 @@
 ============================= test session starts =============================
-platform win32 -- Python 3.13.7, pytest-9.2.0, pluggy-1.7.0 -- C:\Users\USER\Desktop\teste\Trabalho-final-teste\.venv\Scripts\python.exe
-cachedir: .pytest_cache
-rootdir: C:\Users\USER\Desktop\teste\Trabalho-final-teste
+platform win32 -- Python 3.12.10, pytest-9.2.0, pluggy-1.7.0 -- D:\develop\Testes\Trabalho-final-teste\.venv\Scripts\python.exe
+rootdir: D:\develop\Testes\Trabalho-final-teste
 configfile: pytest.ini
 plugins: anyio-4.16.0, locust-2.48.0, bdd-9.0.1
 collecting ... collected 3 items
@@ -21,4 +20,4 @@ ERROR    agendafacil:main.py:40 Falha no banco de dados: OperationalError('datab
 PASSED tests/test_fault_injection.py::test_falha_de_disco_apos_gravar_agendamento_faz_rollback
 PASSED tests/test_fault_injection.py::test_banco_bloqueado_ao_cancelar_mantem_agendamento_ativo
 PASSED tests/test_fault_injection.py::test_erro_inesperado_fora_do_banco_retorna_500_generico
-============================== 3 passed in 0.08s ==============================
+============================== 3 passed in 0.17s ==============================

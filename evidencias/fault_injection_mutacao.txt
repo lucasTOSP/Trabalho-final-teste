@@ -1,0 +1,60 @@
+============================= test session starts =============================
+platform win32 -- Python 3.12.10, pytest-9.2.0, pluggy-1.7.0 -- D:\develop\Testes\Trabalho-final-teste\.venv\Scripts\python.exe
+rootdir: D:\develop\Testes\Trabalho-final-teste
+configfile: pytest.ini
+plugins: anyio-4.16.0, locust-2.48.0, bdd-9.0.1
+collecting ... collected 3 items
+
+tests/test_fault_injection.py::test_falha_de_disco_apos_gravar_agendamento_faz_rollback FAILED [ 33%]
+tests/test_fault_injection.py::test_banco_bloqueado_ao_cancelar_mantem_agendamento_ativo PASSED [ 66%]
+tests/test_fault_injection.py::test_erro_inesperado_fora_do_banco_retorna_500_generico PASSED [100%]
+
+================================== FAILURES ===================================
+__________ test_falha_de_disco_apos_gravar_agendamento_faz_rollback ___________
+
+client = <starlette.testclient.TestClient object at 0x0000022A5678D9A0>
+monkeypatch = <_pytest.monkeypatch.MonkeyPatch object at 0x0000022A5678E1E0>
+
+    def test_falha_de_disco_apos_gravar_agendamento_faz_rollback(client, monkeypatch):
+        """RF02 - Realizar agendamento.
+    
+        Ponto de injeção: repository.insert_appointment.
+        Falha: o INSERT é executado, mas logo depois ocorre um erro de disco
+               (sqlite3.OperationalError) antes do COMMIT.
+        Esperado: resposta 503 sem detalhes internos, nenhum registro "meio gravado"
+                  e o horário continua livre para uma nova tentativa.
+        """
+        insert_original = repository.insert_appointment
+    
+        def insert_com_falha(conn, dados):
+            insert_original(conn, dados)  # a linha chega a ser escrita na transação...
+            raise sqlite3.OperationalError("disk I/O error")  # ...e o disco falha antes do COMMIT
+    
+        monkeypatch.setattr(repository, "insert_appointment", insert_com_falha)
+    
+        resp = client.post("/appointments", json=PEDIDO)
+    
+        # 1. resposta adequada ao cliente
+        assert resp.status_code == 503
+        assert resp.json() == {"detail": "Serviço temporariamente indisponível. Tente novamente em instantes."}
+        assert "disk I/O" not in resp.text  # detalhe interno não vaza
+    
+        # 2. consistência: rollback, nada foi gravado
+>       assert client.get("/appointments").json() == []
+E       AssertionError: assert [{'id': 1, 'c..._id': 1, ...}] == []
+E         
+E         Left contains one more item: {'id': 1, 'cliente_nome': 'Ana', 'cliente_contato': 'ana@email.com', 'service_id': 1, ...}
+E         
+E         Full diff: (-: missing in left side, +: extra in left side)
+E         - []
+E         + [
+E         +     {...
+E         
+E         ...Full output truncated, use '-vv' to show
+
+tests\test_fault_injection.py:52: AssertionError
+------------------------------ Captured log call ------------------------------
+ERROR    agendafacil:main.py:40 Falha no banco de dados: OperationalError('disk I/O error')
+=========================== short test summary info ===========================
+FAILED tests/test_fault_injection.py::test_falha_de_disco_apos_gravar_agendamento_faz_rollback
+========================= 1 failed, 2 passed in 0.32s =========================

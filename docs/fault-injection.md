@@ -17,7 +17,7 @@ Cada teste verifica três coisas: (1) a resposta que o cliente recebe, (2) se os
 | Resultado observado | 503 `{"detail": "Serviço temporariamente indisponível. Tente novamente em instantes."}`; `GET /appointments` retorna lista vazia (o `ROLLBACK` desfez o `INSERT`); sem a falha, o mesmo horário é agendado com 201 |
 | Situação | **Passou** |
 
-**Prova de que o teste é útil:** a transação foi alterada de propósito para fazer `COMMIT` mesmo com erro, e este teste **falhou**, porque encontrou o registro órfão. Ou seja, o teste realmente detecta perda de consistência.
+**Prova de que o teste é útil:** a transação foi alterada de propósito para fazer `COMMIT` mesmo com erro, e este teste **falhou**, porque encontrou o registro órfão. Ou seja, o teste realmente detecta perda de consistência. Saída dessa execução: [evidencias/fault_injection_mutacao.txt](../evidencias/fault_injection_mutacao.txt) e print `evidencias/prints/03_fault_injection_mutacao.png` (o código foi restaurado logo depois).
 
 ## Cenário 2 – Banco bloqueado ao cancelar (RF04)
 

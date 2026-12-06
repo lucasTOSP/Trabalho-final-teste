@@ -22,11 +22,12 @@ app/           código da API (main → service → repository → db)
 tests/         testes BDD (features/ + passos) e de Fault Injection
 perf/          script do Locust, script de carga de dados e resultados
 docs/          documentação de cada desafio
-evidencias/    saídas das execuções dos testes
+evidencias/    saídas das execuções dos testes e prints (evidencias/prints/)
 ```
 
 ## Documentação
 
+- **[Relatório final](docs/relatorio.md)** ([versão em PDF](docs/relatorio.pdf)): resultados dos três desafios com prints e análise
 - [Funcionalidades, regras de negócio e decisões](docs/requisitos.md)
 - [Desafio 1 – BDD](docs/bdd.md)
 - [Desafio 2 – Fault Injection](docs/fault-injection.md)
