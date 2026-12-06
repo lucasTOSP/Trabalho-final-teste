@@ -1,0 +1,14 @@
+============================= test session starts =============================
+platform win32 -- Python 3.13.7, pytest-9.2.0, pluggy-1.7.0 -- C:\Users\USER\Desktop\teste\Trabalho-final-teste\.venv\Scripts\python.exe
+cachedir: .pytest_cache
+rootdir: C:\Users\USER\Desktop\teste\Trabalho-final-teste
+configfile: pytest.ini
+plugins: anyio-4.16.0, locust-2.48.0, bdd-9.0.1
+collecting ... collected 4 items
+
+tests/test_bdd_steps.py::test_agendamento_realizado_com_sucesso PASSED   [ 25%]
+tests/test_bdd_steps.py::test_impedir_agendamento_em_horário_ocupado PASSED [ 50%]
+tests/test_bdd_steps.py::test_impedir_agendamento_em_data_passada PASSED [ 75%]
+tests/test_bdd_steps.py::test_cancelar_agendamento_libera_o_horário PASSED [100%]
+
+============================== 4 passed in 0.12s ==============================
