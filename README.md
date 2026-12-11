@@ -10,6 +10,7 @@ com demonstrações práticas da API, BDD, Fault Injection e
 testes de desempenho com Locust.
 
 [▶️ Assistir à apresentação completa](https://drive.google.com/file/d/155GBqS7U-p2vBjrZpVt5RjdQL8hrewp1/view?usp=sharing)
+Youtube: https://www.youtube.com/watch?v=JU8LKfatJAo
 
 ## Tecnologias
 
