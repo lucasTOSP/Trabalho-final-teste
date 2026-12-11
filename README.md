@@ -3,6 +3,14 @@
 API REST simplificada para agendamento de serviços, usada para aplicar três técnicas de teste:
 **BDD**, **Fault Injection** e **Teste de Desempenho**.
 
+## 🎥 Vídeo de apresentação
+
+Confira a apresentação do trabalho final de Teste de Software,
+com demonstrações práticas da API, BDD, Fault Injection e
+testes de desempenho com Locust.
+
+[▶️ Assistir à apresentação completa](https://drive.google.com/file/d/155GBqS7U-p2vBjrZpVt5RjdQL8hrewp1/view?usp=sharing)
+
 ## Tecnologias
 
 | Camada | Tecnologia |
